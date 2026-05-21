@@ -1,0 +1,15 @@
+<view class="login-container">
+  <view class="logo-area">
+    <image class="logo" src="/images/logo.png" mode="aspectFit" />
+    <text class="title">商家中心</text>
+    <text class="desc">管理您的店铺和订单</text>
+  </view>
+  <button class="btn btn-primary btn-block wechat-btn" bindtap="wechatLogin" loading="{{loading}}" disabled="{{loading}}">
+    <image class="wechat-icon" src="/images/icon-wechat.png" mode="aspectFit" />
+    <text>微信一键登录</text>
+  </button>
+  <view class="hint">
+    <text>还没有店铺？</text>
+    <text class="link" bindtap="goRegister">立即入驻</text>
+  </view>
+</view>

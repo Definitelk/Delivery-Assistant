@@ -1,0 +1,20 @@
+.search-bar { display: flex; padding: 20rpx 30rpx; background: #fff; }
+.search-input { flex: 1; height: 72rpx; background: #f5f6fa; border-radius: 36rpx; padding: 0 30rpx; font-size: 28rpx; }
+.search-btn { padding: 0 30rpx; font-size: 28rpx; color: #ff6b35; line-height: 72rpx; }
+
+.history-section { padding: 24rpx 30rpx; }
+.history-header { margin-bottom: 20rpx; }
+.history-title { font-size: 28rpx; font-weight: 500; }
+.clear-btn { font-size: 26rpx; color: #999; }
+.history-tags { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.history-tag { background: #f5f6fa; padding: 12rpx 28rpx; border-radius: 30rpx; font-size: 26rpx; color: #666; }
+
+.result-group { margin-top: 20rpx; }
+.group-title { padding: 20rpx 30rpx; font-size: 28rpx; font-weight: 500; }
+.merchant-item, .goods-item { display: flex; align-items: center; padding: 20rpx 30rpx; background: #fff; gap: 20rpx; border-bottom: 1rpx solid #f5f5f5; }
+.merchant-logo { width: 72rpx; height: 72rpx; border-radius: 8rpx; flex-shrink: 0; }
+.merchant-name, .goods-name { font-size: 28rpx; font-weight: 500; display: block; }
+.merchant-meta { font-size: 22rpx; color: #999; display: flex; gap: 16rpx; margin-top: 6rpx; }
+.goods-img { width: 120rpx; height: 120rpx; border-radius: 8rpx; flex-shrink: 0; }
+.goods-merchant { font-size: 22rpx; color: #999; display: block; }
+.goods-price { font-size: 28rpx; color: #ff6b35; font-weight: 600; display: block; margin-top: 8rpx; }

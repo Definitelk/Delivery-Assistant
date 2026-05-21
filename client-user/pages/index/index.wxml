@@ -1,0 +1,92 @@
+<!-- ============================================
+   用户端首页
+   包含：定位条、搜索、轮播图、分类导航、附近商家列表
+   ============================================ -->
+
+<!-- 顶部定位条 -->
+<view class="location-bar" bindtap="chooseLocation">
+  <image class="location-icon" src="/images/icon-location.png" mode="aspectFit" />
+  <text class="location-text text-ellipsis">{{locationAddress || '请选择收货地址'}}</text>
+  <image class="arrow-icon" src="/images/icon-arrow-down.png" mode="aspectFit" />
+</view>
+
+<!-- 搜索栏 -->
+<view class="search-bar" bindtap="goSearch">
+  <image class="search-icon" src="/images/icon-search.png" mode="aspectFit" />
+  <text class="search-placeholder">搜索商家和商品</text>
+</view>
+
+<!-- 轮播图 -->
+<swiper class="banner-swiper" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#ff6b35" autoplay circular interval="3000" wx:if="{{carousels.length > 0}}">
+  <swiper-item wx:for="{{carousels}}" wx:key="id" bindtap="onBannerTap" data-item="{{item}}">
+    <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+  </swiper-item>
+</swiper>
+
+<!-- 分类导航 -->
+<view class="category-nav">
+  <scroll-view scroll-x class="category-scroll">
+    <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+      <image class="category-icon" src="{{item.icon}}" mode="aspectFit" />
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 新用户优惠提示 -->
+<view class="new-user-tip" wx:if="{{!isLogin && newUserDiscount > 0}}" bindtap="goLogin">
+  <view class="tip-content">
+    <text class="tip-title">新用户首单立减 ¥{{newUserDiscount}}</text>
+    <text class="tip-sub">立即登录领取专属优惠</text>
+  </view>
+  <view class="tip-btn">去登录</view>
+</view>
+
+<!-- 附近商家列表 -->
+<view class="merchant-section">
+  <view class="section-header">
+    <text class="section-title">附近商家</text>
+    <view class="sort-tabs">
+      <text class="sort-item {{currentSort === 'default' ? 'active' : ''}}" bindtap="onSortChange" data-sort="default">综合排序</text>
+      <text class="sort-item {{currentSort === 'sales' ? 'active' : ''}}" bindtap="onSortChange" data-sort="sales">销量最高</text>
+      <text class="sort-item {{currentSort === 'distance' ? 'active' : ''}}" bindtap="onSortChange" data-sort="distance">距离最近</text>
+    </view>
+  </view>
+
+  <!-- 商家卡片列表 -->
+  <view wx:if="{{merchants.length > 0}}">
+    <view class="merchant-card card" wx:for="{{merchants}}" wx:key="id" bindtap="goMerchant" data-id="{{item.id}}">
+      <image class="merchant-logo" src="{{item.logo || '/images/default-shop.png'}}" mode="aspectFill" />
+      <view class="merchant-info flex-1">
+        <view class="merchant-name text-ellipsis">{{item.name}}</view>
+        <view class="merchant-meta">
+          <view class="rating">
+            <text class="rating-star">★</text>
+            <text>{{item.rating}}</text>
+          </view>
+          <text class="monthly-sales">月售{{item.monthly_sales}}</text>
+          <text class="distance" wx:if="{{item.distance}}">{{item.distance < 1000 ? item.distance + 'm' : (item.distance / 1000).toFixed(1) + 'km'}}</text>
+        </view>
+        <view class="merchant-footer">
+          <view class="delivery-info">
+            <text>¥{{item.delivery_fee}} 配送</text>
+            <text class="min-amount">¥{{item.min_order_amount}}起送</text>
+          </view>
+          <view class="merchant-tags" wx:if="{{item.activities && item.activities.length > 0}}">
+            <text class="tag" wx:for="{{item.activities}}" wx:for-item="act" wx:key="id">满{{act.condition_amount}}减{{act.discount_amount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{merchants.length === 0 && !loading}}">
+    <image src="/images/empty-shop.png" mode="aspectFit" />
+    <text>附近暂无商家</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{loading}}">正在加载...</view>
+  <view class="loading-more" wx:if="{{!hasMore && merchants.length > 0}}">-- 没有更多了 --</view>
+</view>

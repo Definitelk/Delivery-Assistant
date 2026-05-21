@@ -1,0 +1,28 @@
+<!-- 地址管理页 -->
+<view wx:if="{{addresses.length === 0}}" class="empty-state">
+  <image src="/images/empty-address.png" mode="aspectFit" />
+  <text>暂无收货地址</text>
+</view>
+
+<view class="address-list" wx:for="{{addresses}}" wx:key="id">
+  <view class="address-card" bindtap="{{mode === 'select' ? 'onSelectAddress' : ''}}" data-address="{{item}}">
+    <view class="addr-top">
+      <text class="addr-name">{{item.contact_name}}</text>
+      <text class="addr-gender">{{item.gender === 1 ? '先生' : '女士'}}</text>
+      <text class="addr-phone">{{item.contact_phone}}</text>
+      <view class="addr-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+      <view class="addr-tag default" wx:if="{{item.is_default}}">默认</view>
+    </view>
+    <view class="addr-detail">{{item.province}}{{item.city}}{{item.district}}{{item.address}}{{item.house_number}}</view>
+  </view>
+
+  <view class="addr-actions" wx:if="{{mode !== 'select'}}">
+    <text bindtap="setDefault" data-id="{{item.id}}">{{item.is_default ? '默认地址' : '设为默认'}}</text>
+    <text bindtap="goEdit" data-id="{{item.id}}">编辑</text>
+    <text class="text-danger" bindtap="deleteAddress" data-id="{{item.id}}">删除</text>
+  </view>
+</view>
+
+<view class="add-btn-wrap safe-bottom" wx:if="{{mode !== 'select'}}">
+  <button class="btn btn-primary btn-block" bindtap="goAdd">+ 添加新地址</button>
+</view>

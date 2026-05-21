@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/dashboard/dashboard",
+    "pages/shop-edit/shop-edit",
+    "pages/goods/goods",
+    "pages/goods-edit/goods-edit",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail",
+    "pages/finance/finance",
+    "pages/withdraw/withdraw",
+    "pages/reviews/reviews"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2c3e50",
+    "navigationBarTitleText": "商家中心",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6fa"
+  },
+  "permission": {
+    "scope.userLocation": { "desc": "您的位置信息将用于配送范围设置" }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

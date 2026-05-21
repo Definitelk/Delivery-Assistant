@@ -1,0 +1,61 @@
+<!-- 个人中心页 -->
+<!-- 未登录 -->
+<view wx:if="{{!isLogin}}" class="profile-header" bindtap="goLogin">
+  <image class="avatar" src="/images/default-avatar.png" mode="aspectFill" />
+  <text class="login-tip">点击登录</text>
+</view>
+
+<!-- 已登录 -->
+<view wx:if="{{isLogin && userInfo}}" class="profile-header">
+  <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+  <view class="user-info">
+    <text class="nickname">{{userInfo.nickname || '用户'}}</text>
+    <text class="phone">{{userInfo.phone || '未绑定手机号'}}</text>
+  </view>
+</view>
+
+<!-- 订单统计 -->
+<view class="order-stats card">
+  <view class="stat-item" bindtap="goOrders" data-type="pendingPay">
+    <text class="stat-num">{{orderStats.pendingPay || 0}}</text>
+    <text class="stat-label">待支付</text>
+  </view>
+  <view class="stat-item" bindtap="goOrders" data-type="processing">
+    <text class="stat-num">{{orderStats.processing || 0}}</text>
+    <text class="stat-label">进行中</text>
+  </view>
+  <view class="stat-item" bindtap="goOrders" data-type="completed">
+    <text class="stat-num">{{orderStats.pendingReview || 0}}</text>
+    <text class="stat-label">待评价</text>
+  </view>
+</view>
+
+<!-- 功能菜单 -->
+<view class="menu-section">
+  <view class="menu-item" bindtap="goAddress">
+    <image class="menu-icon" src="/images/icon-address.png" mode="aspectFit" />
+    <text class="flex-1">收货地址</text>
+    <image class="arrow" src="/images/icon-arrow-right.png" mode="aspectFit" />
+  </view>
+  <view class="menu-item" bindtap="goCoupons">
+    <image class="menu-icon" src="/images/icon-coupon.png" mode="aspectFit" />
+    <text class="flex-1">我的优惠券</text>
+    <image class="arrow" src="/images/icon-arrow-right.png" mode="aspectFit" />
+  </view>
+  <view class="menu-item" bindtap="goInvite">
+    <image class="menu-icon" src="/images/icon-invite.png" mode="aspectFit" />
+    <text class="flex-1">邀请好友</text>
+    <image class="arrow" src="/images/icon-arrow-right.png" mode="aspectFit" />
+  </view>
+  <view class="menu-item" bindtap="contactService">
+    <image class="menu-icon" src="/images/icon-service.png" mode="aspectFit" />
+    <text class="flex-1">联系客服</text>
+    <text class="menu-value">400-000-0000</text>
+    <image class="arrow" src="/images/icon-arrow-right.png" mode="aspectFit" />
+  </view>
+  <view class="menu-item" bindtap="aboutUs">
+    <image class="menu-icon" src="/images/icon-about.png" mode="aspectFit" />
+    <text class="flex-1">关于我们</text>
+    <image class="arrow" src="/images/icon-arrow-right.png" mode="aspectFit" />
+  </view>
+</view>

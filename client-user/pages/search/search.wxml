@@ -1,0 +1,52 @@
+<!-- 搜索页 -->
+<view class="search-bar">
+  <input class="search-input" placeholder="搜索商家和商品" value="{{keyword}}" bindinput="onInput" confirm-type="search" bindconfirm="doSearch" focus />
+  <text class="search-btn" bindtap="doSearch">搜索</text>
+</view>
+
+<!-- 搜索历史 -->
+<view class="history-section" wx:if="{{!searched && historyList.length > 0}}">
+  <view class="history-header flex-between">
+    <text class="history-title">搜索历史</text>
+    <text class="clear-btn" bindtap="clearHistory">清除</text>
+  </view>
+  <view class="history-tags">
+    <text class="history-tag" wx:for="{{historyList}}" wx:key="*this" bindtap="onHistoryTap" data-keyword="{{item}}">{{item}}</text>
+  </view>
+</view>
+
+<!-- 搜索结果 -->
+<view class="result-section" wx:if="{{searched}}">
+  <!-- 商家结果 -->
+  <view class="result-group" wx:if="{{merchants.length > 0}}">
+    <view class="group-title">商家</view>
+    <view class="merchant-item" wx:for="{{merchants}}" wx:key="id" bindtap="goMerchant" data-id="{{item.id}}">
+      <image class="merchant-logo" src="{{item.logo || '/images/default-shop.png'}}" mode="aspectFill" />
+      <view class="flex-1">
+        <text class="merchant-name">{{item.name}}</text>
+        <view class="merchant-meta">
+          <text>★{{item.rating}}</text>
+          <text>月售{{item.monthly_sales}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品结果 -->
+  <view class="result-group" wx:if="{{goods.length > 0}}">
+    <view class="group-title">商品</view>
+    <view class="goods-item" wx:for="{{goods}}" wx:key="id" bindtap="goMerchant" data-id="{{item.merchant_id}}">
+      <image class="goods-img" src="{{item.image || '/images/default-goods.png'}}" mode="aspectFill" />
+      <view class="flex-1">
+        <text class="goods-name">{{item.name}}</text>
+        <text class="goods-merchant">{{item.merchant_name}}</text>
+        <text class="goods-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无结果 -->
+  <view class="empty-state" wx:if="{{merchants.length === 0 && goods.length === 0}}">
+    <text>未找到相关结果</text>
+  </view>
+</view>

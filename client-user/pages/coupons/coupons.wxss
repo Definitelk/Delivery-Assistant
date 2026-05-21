@@ -1,0 +1,25 @@
+.tab-bar { display: flex; background: #fff; }
+.tab { flex: 1; text-align: center; padding: 28rpx 0; font-size: 28rpx; color: #666; }
+.tab.active { color: #ff6b35; font-weight: 600; }
+
+.available-section { padding: 20rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; padding: 16rpx 10rpx; }
+
+.coupon-list { padding: 20rpx; }
+
+.coupon-card { display: flex; background: #fff; border-radius: 16rpx; margin-bottom: 20rpx; overflow: hidden; }
+.coupon-card.used { opacity: 0.6; }
+.coupon-card.expired { opacity: 0.5; filter: grayscale(100%); }
+
+.coupon-left { width: 200rpx; background: linear-gradient(135deg, #ff6b35, #ff8c5a); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30rpx 0; }
+.coupon-amount { font-size: 48rpx; font-weight: 700; }
+.coupon-condition { font-size: 22rpx; margin-top: 8rpx; opacity: 0.8; }
+
+.coupon-right { padding: 24rpx; display: flex; flex-direction: column; gap: 8rpx; }
+.coupon-name { font-size: 28rpx; font-weight: 500; }
+.coupon-desc { font-size: 22rpx; color: #999; }
+.coupon-status { font-size: 22rpx; color: #27ae60; }
+.coupon-status.expired { color: #e74c3c; }
+
+.receive-btn { height: 52rpx; line-height: 52rpx; font-size: 24rpx; padding: 0 20rpx; border-radius: 26rpx; background: #ff6b35; color: #fff; border: none; }
+.receive-btn.disabled { background: #ccc; }

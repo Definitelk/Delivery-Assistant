@@ -1,0 +1,78 @@
+<!-- 骑手订单页 -->
+<!-- 顶部状态栏 -->
+<view class="rider-header">
+  <view class="rider-status flex-between">
+    <view class="flex-center" bindtap="goProfile">
+      <image class="rider-avatar" src="{{riderInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <text class="rider-name">{{riderInfo.realName || '骑手'}}</text>
+    </view>
+    <view class="online-switch {{onlineStatus ? 'online' : 'offline'}}" bindtap="toggleOnline">
+      {{onlineStatus ? '在线' : '离线'}}
+    </view>
+  </view>
+</view>
+
+<!-- Tab切换 -->
+<view class="tab-bar">
+  <view class="tab {{currentTab === 0 ? 'active' : ''}}" bindtap="onTabTap" data-index="0">抢单大厅</view>
+  <view class="tab {{currentTab === 1 ? 'active' : ''}}" bindtap="onTabTap" data-index="1">我的订单</view>
+</view>
+
+<!-- 抢单大厅 -->
+<view wx:if="{{currentTab === 0}}">
+  <view wx:if="{{pendingOrders.length === 0 && !loading}}" class="empty-state">
+    <image src="/images/empty-order.png" mode="aspectFit" />
+    <text>暂无待配送订单</text>
+  </view>
+
+  <view class="order-card card" wx:for="{{pendingOrders}}" wx:key="id">
+    <view class="flex-between mb-20">
+      <text class="font-bold">{{item.merchant_name || '商家'}}</text>
+      <text class="text-primary font-bold">¥{{item.pay_amount}}</text>
+    </view>
+    <view class="text-muted" style="font-size:24rpx">
+      <text>取餐：{{item.merchant_address || ''}}</text>
+    </view>
+    <view class="text-muted mt-20" style="font-size:22rpx" wx:if="{{item.merchant_distance > 0}}">
+      距离商家约{{item.merchant_distance}}m
+    </view>
+    <view class="flex-between mt-20">
+      <text class="text-muted" style="font-size:22rpx">{{item.created_at}}</text>
+      <button class="btn btn-sm btn-primary" bindtap="grabOrder" data-id="{{item.id}}">抢单</button>
+    </view>
+  </view>
+</view>
+
+<!-- 我的订单 -->
+<view wx:if="{{currentTab === 1}}">
+  <view wx:if="{{myOrders.length === 0 && !loading}}" class="empty-state">
+    <image src="/images/empty-order.png" mode="aspectFit" />
+    <text>暂无订单</text>
+  </view>
+
+  <view class="order-card card" wx:for="{{myOrders}}" wx:key="id" bindtap="goOrderDetail" data-id="{{item.id}}">
+    <view class="flex-between mb-20">
+      <text class="font-bold">{{item.merchant_name || '商家'}}</text>
+      <text class="text-primary font-bold">¥{{item.pay_amount}}</text>
+    </view>
+    <view class="flex-between">
+      <text class="badge badge-warning" wx:if="{{item.status === 4}}">待取餐</text>
+      <text class="badge badge-info" wx:if="{{item.status === 5}}">配送中</text>
+      <text class="badge badge-success" wx:if="{{item.status === 6}}">已完成</text>
+      <text class="text-muted" style="font-size:22rpx">{{item.created_at}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部导航 -->
+<view class="bottom-nav safe-bottom">
+  <view class="nav-item" bindtap="goProfile">
+    <image src="/images/tab-me.png" mode="aspectFit" /><text>我的</text>
+  </view>
+  <view class="nav-item active">
+    <image src="/images/tab-order-active.png" mode="aspectFit" /><text>订单</text>
+  </view>
+  <view class="nav-item" bindtap="goFinance">
+    <image src="/images/tab-finance.png" mode="aspectFit" /><text>收入</text>
+  </view>
+</view>

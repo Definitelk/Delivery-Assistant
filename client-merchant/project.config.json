@@ -1,0 +1,9 @@
+{
+  "description": "商家端外卖小程序",
+  "setting": { "urlCheck": false, "es6": true, "enhance": true, "postcss": true, "minified": true },
+  "compileType": "miniprogram",
+  "libVersion": "3.3.4",
+  "appid": "【商家端小程序AppID】",
+  "projectname": "takeout-merchant",
+  "condition": {}
+}

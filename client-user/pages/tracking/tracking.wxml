@@ -1,0 +1,52 @@
+<!-- 配送追踪页 -->
+<!-- 地图 -->
+<map class="tracking-map" latitude="{{riderLat || 39.9042}}" longitude="{{riderLng || 116.4074}}" markers="{{markers}}" scale="15" show-location />
+
+<!-- 骑手信息卡片 -->
+<view class="rider-card" wx:if="{{rider}}">
+  <view class="rider-info flex-between">
+    <view class="flex-center">
+      <image class="rider-avatar" src="{{rider.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view>
+        <text class="rider-name">{{rider.real_name}}</text>
+        <text class="rider-score">评分：{{rider.rating || '5.0'}}分</text>
+      </view>
+    </view>
+    <view class="flex-center">
+      <button class="btn-sm btn-outline" bindtap="callRider">呼叫</button>
+    </view>
+  </view>
+
+  <view class="delivery-progress">
+    <view class="progress-node done">
+      <view class="node-dot"></view>
+      <text>商家已出餐</text>
+    </view>
+    <view class="progress-node {{order.status >= 5 ? 'done' : ''}}">
+      <view class="node-dot"></view>
+      <text>骑手已取餐</text>
+    </view>
+    <view class="progress-node {{order.status >= 6 ? 'done' : ''}}">
+      <view class="node-dot"></view>
+      <text>已送达</text>
+    </view>
+  </view>
+</view>
+
+<!-- 商家和地址信息 -->
+<view class="info-section">
+  <view class="info-row">
+    <image class="info-icon" src="/images/icon-shop.png" mode="aspectFit" />
+    <view class="flex-1">
+      <text class="info-title">{{merchant ? merchant.name : '商家'}}</text>
+      <text class="info-addr">{{merchant ? merchant.address : ''}}</text>
+    </view>
+  </view>
+  <view class="info-row">
+    <image class="info-icon" src="/images/icon-location-fill.png" mode="aspectFit" />
+    <view class="flex-1">
+      <text class="info-title">收货地址</text>
+      <text class="info-addr">{{addressSnapshot ? addressSnapshot.address : ''}}</text>
+    </view>
+  </view>
+</view>

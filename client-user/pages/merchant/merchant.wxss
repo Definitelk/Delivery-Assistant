@@ -1,0 +1,64 @@
+/* 商家头部 */
+.merchant-header { position: relative; }
+.merchant-cover { width: 100%; height: 280rpx; }
+.merchant-info {
+  display: flex;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  margin-top: -30rpx;
+  border-radius: 24rpx 24rpx 0 0;
+  position: relative;
+}
+.merchant-logo { width: 120rpx; height: 120rpx; border-radius: 12rpx; margin-right: 20rpx; flex-shrink: 0; margin-top: -40rpx; border: 4rpx solid #fff; }
+.info-text { display: flex; flex-direction: column; gap: 8rpx; }
+.name { font-size: 32rpx; font-weight: 600; }
+.meta { font-size: 22rpx; color: #999; display: flex; gap: 16rpx; }
+.meta .rating { color: #ff6b35; }
+.notice { font-size: 22rpx; color: #999; }
+
+/* 活动 */
+.activities { padding: 16rpx 30rpx; background: #fff; margin-bottom: 20rpx; }
+.act-item { font-size: 24rpx; color: #ff6b35; padding: 6rpx 0; }
+.act-tag { display: inline-block; background: #fff0e6; padding: 2rpx 10rpx; border-radius: 4rpx; margin-right: 8rpx; font-size: 20rpx; }
+
+/* 商品区域 */
+.goods-area { display: flex; height: calc(100vh - 520rpx); }
+.category-sidebar { width: 180rpx; background: #f5f6fa; }
+.cat-item { padding: 28rpx 16rpx; font-size: 26rpx; color: #666; text-align: center; }
+.cat-item.active { background: #fff; color: #ff6b35; font-weight: 500; }
+.goods-list { flex: 1; background: #fff; padding: 0 20rpx; }
+
+.cat-title { font-size: 28rpx; font-weight: 600; padding: 20rpx 0; color: #333; }
+.goods-item { display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.goods-img { width: 160rpx; height: 160rpx; border-radius: 12rpx; margin-right: 20rpx; flex-shrink: 0; }
+.goods-info { display: flex; flex-direction: column; gap: 8rpx; }
+.goods-name { font-size: 28rpx; font-weight: 500; }
+.goods-desc { font-size: 22rpx; color: #999; }
+.goods-sales { font-size: 20rpx; color: #bbb; }
+.goods-price-row { display: flex; align-items: center; justify-content: space-between; }
+.goods-price { font-size: 30rpx; color: #ff6b35; font-weight: 600; }
+.goods-original { font-size: 22rpx; color: #bbb; text-decoration: line-through; margin-left: 10rpx; }
+.add-btn { width: 48rpx; height: 48rpx; background: #ff6b35; color: #fff; border-radius: 50%; text-align: center; line-height: 48rpx; font-size: 32rpx; }
+
+/* 底部购物车栏 */
+.cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; align-items: center; padding: 16rpx 30rpx; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 50; }
+.cart-icon-wrap { position: relative; margin-right: 20rpx; }
+.cart-icon { width: 72rpx; height: 72rpx; }
+.cart-badge { position: absolute; top: -8rpx; right: -8rpx; background: #e74c3c; color: #fff; font-size: 20rpx; min-width: 32rpx; height: 32rpx; border-radius: 50%; text-align: center; line-height: 32rpx; padding: 0 6rpx; }
+.cart-amount { font-size: 28rpx; color: #999; flex: 1; }
+.delivery-tip { font-size: 22rpx; color: #999; margin-right: 20rpx; }
+.checkout-btn { width: 180rpx; height: 72rpx; background: #ccc; color: #fff; border-radius: 36rpx; font-size: 28rpx; border: none; line-height: 72rpx; text-align: center; padding: 0; }
+.checkout-btn.active { background: linear-gradient(135deg, #ff6b35, #ff8c5a); }
+
+/* 购物车弹窗 */
+.cart-popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+.cart-popup { position: fixed; bottom: 100rpx; left: 0; right: 0; background: #fff; border-radius: 24rpx 24rpx 0 0; max-height: 50vh; z-index: 101; padding-bottom: env(safe-area-inset-bottom); display: none; }
+.cart-popup.show { display: block; }
+.popup-header { display: flex; justify-content: space-between; padding: 24rpx 30rpx; border-bottom: 1rpx solid #f0f0f0; font-size: 30rpx; font-weight: 600; }
+.clear-btn { font-size: 26rpx; color: #999; font-weight: 400; }
+.popup-list { max-height: 40vh; }
+.cart-popup-item { display: flex; align-items: center; padding: 20rpx 30rpx; gap: 16rpx; }
+.item-name { font-size: 26rpx; }
+.item-price { font-size: 26rpx; color: #ff6b35; font-weight: 500; }
+.qty-ctrl { display: flex; align-items: center; gap: 16rpx; }
+.qty-btn { width: 40rpx; height: 40rpx; border-radius: 50%; background: #f0f0f0; text-align: center; line-height: 40rpx; font-size: 28rpx; }

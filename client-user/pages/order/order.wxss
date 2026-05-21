@@ -1,0 +1,30 @@
+.address-section, .goods-section, .fee-section, .coupon-section, .remark-section {
+  background: #fff; margin: 0 0 20rpx; padding: 24rpx 30rpx;
+}
+.address-section { display: flex; align-items: center; gap: 16rpx; }
+.addr-icon { width: 36rpx; height: 36rpx; flex-shrink: 0; }
+.addr-contact { font-size: 30rpx; font-weight: 500; margin-bottom: 8rpx; }
+.addr-phone { margin-left: 20rpx; font-size: 26rpx; color: #999; font-weight: 400; }
+.addr-detail { font-size: 24rpx; color: #666; }
+.arrow-right { width: 28rpx; height: 28rpx; opacity: 0.4; flex-shrink: 0; }
+.no-address { color: #ff6b35; font-size: 28rpx; text-align: center; padding: 40rpx 0; }
+
+.section-title { font-size: 30rpx; font-weight: 600; margin-bottom: 20rpx; }
+.goods-item { display: flex; align-items: center; gap: 16rpx; padding: 16rpx 0; }
+.goods-img { width: 80rpx; height: 80rpx; border-radius: 8rpx; flex-shrink: 0; }
+.goods-info { display: flex; flex-direction: column; gap: 6rpx; }
+.goods-name { font-size: 28rpx; }
+.goods-spec { font-size: 22rpx; color: #999; }
+.goods-price { font-size: 26rpx; color: #666; white-space: nowrap; }
+
+.fee-item { display: flex; justify-content: space-between; padding: 10rpx 0; font-size: 26rpx; color: #666; }
+
+.coupon-section { display: flex; justify-content: space-between; align-items: center; }
+.picker-value { display: flex; align-items: center; gap: 10rpx; color: #ff6b35; font-size: 26rpx; }
+.remark-input { height: 72rpx; font-size: 26rpx; }
+.section-label { font-size: 28rpx; font-weight: 500; margin-bottom: 12rpx; }
+
+.submit-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 20rpx 30rpx; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 50; }
+.total-info { font-size: 28rpx; }
+.total-price { font-size: 36rpx; color: #ff6b35; font-weight: 700; }
+.submit-btn { width: 220rpx; height: 80rpx; line-height: 80rpx; font-size: 30rpx; padding: 0; border-radius: 40rpx; }

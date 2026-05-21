@@ -1,0 +1,76 @@
+<!-- 商家工作台 -->
+<view class="page">
+  <!-- 店铺信息头 -->
+  <view class="shop-header">
+    <image class="shop-logo" src="{{shopInfo.logo || '/images/default-shop.png'}}" mode="aspectFill" />
+    <view class="flex-1">
+      <text class="shop-name">{{shopInfo.name || '加载中...'}}</text>
+      <text class="shop-status" wx:if="{{shopInfo.status === 1}}">营业中</text>
+      <text class="shop-status closed" wx:else>已下线</text>
+    </view>
+    <view class="header-actions">
+      <text bindtap="goShopEdit">编辑</text>
+      <text bindtap="logout" class="text-danger">退出</text>
+    </view>
+  </view>
+
+  <!-- 统计数字 -->
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="goOrders">
+      <view class="stat-num">{{stats.today.totalOrders || 0}}</view>
+      <view class="stat-label">今日订单</view>
+    </view>
+    <view class="stat-card" bindtap="goFinance">
+      <view class="stat-num">¥{{stats.today.totalIncome || '0.00'}}</view>
+      <view class="stat-label">今日收入</view>
+    </view>
+    <view class="stat-card" bindtap="goOrders" data-status="new">
+      <view class="stat-num text-danger">{{stats.today.newOrders || 0}}</view>
+      <view class="stat-label">待处理订单</view>
+    </view>
+    <view class="stat-card" bindtap="goGoods">
+      <view class="stat-num">{{stats.goodsCount || 0}}</view>
+      <view class="stat-label">在售商品</view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goOrders">
+      <image src="/images/icon-order.png" mode="aspectFit" />
+      <text>订单管理</text>
+    </view>
+    <view class="action-item" bindtap="goGoods">
+      <image src="/images/icon-goods.png" mode="aspectFit" />
+      <text>商品管理</text>
+    </view>
+    <view class="action-item" bindtap="goFinance">
+      <image src="/images/icon-finance.png" mode="aspectFit" />
+      <text>收入统计</text>
+    </view>
+    <view class="action-item" bindtap="goReviews">
+      <image src="/images/icon-review.png" mode="aspectFit" />
+      <text>评价管理</text>
+    </view>
+  </view>
+
+  <!-- 最新订单 -->
+  <view class="card" wx:if="{{newOrders.length > 0}}">
+    <view class="card-header flex-between">
+      <text class="card-title font-bold">最新订单</text>
+      <text class="text-muted" bindtap="goOrders">查看全部 ></text>
+    </view>
+    <view class="order-item" wx:for="{{newOrders}}" wx:key="id" bindtap="goOrderDetail" data-id="{{item.id}}">
+      <view class="flex-between">
+        <text class="order-no">{{item.order_no}}</text>
+        <text class="order-amount font-bold">¥{{item.pay_amount}}</text>
+      </view>
+      <view class="flex-between mt-20">
+        <text class="text-muted">{{item.user_nickname || '匿名用户'}}</text>
+        <text class="badge badge-warning" wx:if="{{item.status === 1}}">待支付</text>
+        <text class="badge badge-info" wx:if="{{item.status === 3}}">待接单</text>
+        <text class="badge badge-success" wx:if="{{item.status === 4}}">进行中</text>
+      </view>
+    </view>
+  </view>
+</view>

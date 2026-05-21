@@ -1,0 +1,60 @@
+<!-- 订单列表页 -->
+<!-- 顶部Tab -->
+<view class="order-tabs">
+  <view class="tab-item {{currentTab === index ? 'active' : ''}}"
+    wx:for="{{tabs}}" wx:key="key" bindtap="onTabTap" data-index="{{index}}">
+    {{item.label}}
+  </view>
+</view>
+
+<!-- 订单列表 -->
+<view wx:if="{{!loading && orders.length === 0}}" class="empty-state">
+  <image src="/images/empty-order.png" mode="aspectFit" />
+  <text>暂无订单</text>
+</view>
+
+<view class="order-list" wx:for="{{orders}}" wx:key="id">
+  <!-- 订单头部 -->
+  <view class="order-header flex-between" bindtap="goOrderDetail" data-id="{{item.id}}">
+    <view class="merchant-info flex-center">
+      <image class="merchant-logo" src="{{item.merchant_logo || '/images/default-shop.png'}}" mode="aspectFill" />
+      <text class="merchant-name">{{item.merchant_name}}</text>
+    </view>
+    <text class="order-status" style="color: {{item.status === 1 ? '#ff6b35' : item.status === 6 ? '#27ae60' : '#999'}}">
+      {{statusMap[item.status] || item.status}}
+    </text>
+  </view>
+
+  <!-- 订单商品 -->
+  <view class="order-body" bindtap="goOrderDetail" data-id="{{item.id}}">
+    <image class="goods-img" src="{{item.firstItem ? item.firstItem.goods_image : '/images/default-goods.png'}}" mode="aspectFill" />
+    <view class="goods-info flex-1">
+      <text class="goods-name text-ellipsis">{{item.firstItem ? item.firstItem.goods_name : ''}}</text>
+      <text class="goods-count" wx:if="{{item.itemCount > 1}}">等{{item.itemCount}}件商品</text>
+    </view>
+    <text class="order-amount">¥{{item.pay_amount}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="order-actions">
+    <!-- 待支付 -->
+    <block wx:if="{{item.status === 1}}">
+      <button class="action-btn outline" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+      <button class="action-btn primary" bindtap="goPay" data-order="{{item}}">去支付</button>
+    </block>
+    <!-- 配送中 -->
+    <block wx:if="{{item.status === 5}}">
+      <button class="action-btn primary" bindtap="confirmReceive" data-id="{{item.id}}">确认收货</button>
+    </block>
+    <!-- 已完成（未评价） -->
+    <block wx:if="{{item.status === 6}}">
+      <button class="action-btn primary" bindtap="goReview" data-id="{{item.id}}">去评价</button>
+    </block>
+    <!-- 再次购买 -->
+    <block wx:if="{{item.status === 6 || item.status === 2 || item.status === 8}}">
+      <button class="action-btn outline">再来一单</button>
+    </block>
+  </view>
+</view>
+
+<view class="loading-more" wx:if="{{loading}}">正在加载...</view>

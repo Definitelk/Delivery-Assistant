@@ -1,0 +1,67 @@
+<!-- 下单确认页 -->
+<!-- 收货地址 -->
+<view class="address-section" bindtap="goSelectAddress">
+  <block wx:if="{{address}}">
+    <image class="addr-icon" src="/images/icon-location-fill.png" mode="aspectFit" />
+    <view class="addr-info flex-1">
+      <view class="addr-contact">
+        <text class="addr-name">{{address.contact_name}}</text>
+        <text class="addr-phone">{{address.contact_phone}}</text>
+      </view>
+      <view class="addr-detail text-ellipsis">{{address.province}}{{address.city}}{{address.district}}{{address.address}}{{address.house_number}}</view>
+    </view>
+    <image class="arrow-right" src="/images/icon-arrow-right.png" mode="aspectFit" />
+  </block>
+  <block wx:else>
+    <view class="no-address">请添加收货地址</view>
+  </block>
+</view>
+
+<!-- 商品列表 -->
+<view class="goods-section">
+  <view class="section-title">商家：{{merchant.name || ''}}</view>
+  <view class="goods-item" wx:for="{{items}}" wx:key="goodsId">
+    <image class="goods-img" src="{{item.goodsImage || '/images/default-goods.png'}}" mode="aspectFill" />
+    <view class="goods-info flex-1">
+      <text class="goods-name">{{item.goodsName}}</text>
+      <text class="goods-spec" wx:if="{{item.specName}}">{{item.specName}}</text>
+    </view>
+    <view class="goods-price">¥{{item.price}} x{{item.quantity}}</view>
+  </view>
+</view>
+
+<!-- 费用明细 -->
+<view class="fee-section">
+  <view class="fee-item"><text>商品总额</text><text>¥{{totalAmount}}</text></view>
+  <view class="fee-item"><text>配送费</text><text>¥{{deliveryFee}}</text></view>
+  <view class="fee-item"><text>包装费</text><text>¥{{packingFee}}</text></view>
+  <view class="fee-item" wx:if="{{discountAmount > 0}}"><text class="text-primary">优惠</text><text class="text-primary">-¥{{discountAmount}}</text></view>
+</view>
+
+<!-- 优惠券选择 -->
+<view class="coupon-section" wx:if="{{coupons.length > 0}}">
+  <view class="section-label">优惠券</view>
+  <picker mode="selector" range="{{coupons}}" range-key="name" bindchange="onSelectCoupon">
+    <view class="picker-value">
+      {{coupon ? coupon.name : '请选择优惠券 (' + coupons.length + '张可用)'}}
+      <image class="arrow-right" src="/images/icon-arrow-right.png" mode="aspectFit" />
+    </view>
+  </picker>
+</view>
+
+<!-- 备注 -->
+<view class="remark-section">
+  <view class="section-label">备注</view>
+  <input class="remark-input" placeholder="请输入备注信息（选填）" value="{{remark}}" bindinput="onRemarkInput" />
+</view>
+
+<!-- 底部提交栏 -->
+<view class="submit-bar safe-bottom">
+  <view class="total-info">
+    <text>合计：</text>
+    <text class="total-price">¥{{payAmount}}</text>
+  </view>
+  <button class="btn btn-primary submit-btn" bindtap="submitOrder" loading="{{submitting}}" disabled="{{submitting}}">
+    提交订单
+  </button>
+</view>

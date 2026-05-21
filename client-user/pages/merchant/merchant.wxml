@@ -1,0 +1,103 @@
+<!-- 商家页 -->
+<view wx:if="{{loading}}" class="loading-more">加载中...</view>
+
+<block wx:if="{{!loading && merchant}}">
+  <!-- 商家头部信息 -->
+  <view class="merchant-header">
+    <image class="merchant-cover" src="{{merchant.cover || merchant.logo || '/images/default-cover.png'}}" mode="aspectFill" />
+    <view class="merchant-info">
+      <image class="merchant-logo" src="{{merchant.logo || '/images/default-shop.png'}}" mode="aspectFill" />
+      <view class="info-text flex-1">
+        <view class="name">{{merchant.name}}</view>
+        <view class="meta">
+          <text class="rating">★ {{merchant.rating}}</text>
+          <text>月售{{merchant.monthly_sales}}</text>
+          <text>¥{{merchant.delivery_fee}}配送</text>
+        </view>
+        <view class="notice text-ellipsis" wx:if="{{merchant.announcement}}">公告：{{merchant.announcement}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动信息 -->
+  <view class="activities" wx:if="{{merchant.activities && merchant.activities.length > 0}}">
+    <view class="act-item" wx:for="{{merchant.activities}}" wx:key="id">
+      <text class="act-tag" wx:if="{{item.type === 1}}">满减</text>
+      <text class="act-tag" wx:if="{{item.type === 4}}">免配</text>
+      <text>{{item.name}}: 满{{item.condition_amount}}减{{item.discount_amount}}</text>
+    </view>
+  </view>
+
+  <!-- 商品分类 + 商品列表 -->
+  <view class="goods-area">
+    <!-- 左侧分类 -->
+    <scroll-view scroll-y class="category-sidebar">
+      <view class="cat-item {{activeCategory === cat.categoryId ? 'active' : ''}}"
+        wx:for="{{categoryGoods}}" wx:key="categoryId"
+        bindtap="onCategoryTap" data-id="{{cat.categoryId}}">
+        {{cat.categoryName}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view scroll-y class="goods-list" scroll-into-view="cat-{{activeCategory}}">
+      <block wx:for="{{categoryGoods}}" wx:key="categoryId">
+        <view class="cat-section" id="cat-{{item.categoryId}}" wx:if="{{item.goodsList.length > 0}}">
+          <view class="cat-title">{{item.categoryName}}</view>
+          <view class="goods-item" wx:for="{{item.goodsList}}" wx:key="id" wx:for-item="goods">
+            <image class="goods-img" src="{{goods.image || '/images/default-goods.png'}}" mode="aspectFill" />
+            <view class="goods-info flex-1">
+              <text class="goods-name text-ellipsis">{{goods.name}}</text>
+              <text class="goods-desc text-ellipsis" wx:if="{{goods.description}}">{{goods.description}}</text>
+              <text class="goods-sales">月售{{goods.monthly_sales}}</text>
+              <view class="goods-price-row">
+                <text class="goods-price">¥{{goods.price}}</text>
+                <text class="goods-original" wx:if="{{goods.original_price > goods.price}}">¥{{goods.original_price}}</text>
+                <view class="add-btn" bindtap="onAddToCart" data-goods="{{goods}}">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar safe-bottom">
+    <view class="cart-icon-wrap" bindtap="toggleCartPopup">
+      <image class="cart-icon" src="/images/icon-cart.png" mode="aspectFit" />
+      <view class="cart-badge" wx:if="{{cartTotalCount > 0}}">{{cartTotalCount}}</view>
+    </view>
+    <view class="cart-amount">
+      <text wx:if="{{cartTotalCount === 0}}">购物车空空如也</text>
+      <text wx:else>¥{{cartTotalAmount}}</text>
+    </view>
+    <view class="delivery-tip" wx:if="{{cartTotalAmount > 0}}">
+      还差¥{{(merchant.min_order_amount - cartTotalAmount).toFixed(2)}}起送
+    </view>
+    <button class="checkout-btn {{cartTotalAmount >= merchant.min_order_amount ? 'active' : ''}}"
+      bindtap="goCheckout" disabled="{{cartTotalAmount < merchant.min_order_amount}}">
+      去结算
+    </button>
+  </view>
+
+  <!-- 购物车弹窗 -->
+  <view class="cart-popup-mask" wx:if="{{showCartPopup}}" bindtap="toggleCartPopup"></view>
+  <view class="cart-popup {{showCartPopup ? 'show' : ''}}">
+    <view class="popup-header">
+      <text>购物车</text>
+      <text class="clear-btn" bindtap="clearCart">清空</text>
+    </view>
+    <scroll-view scroll-y class="popup-list">
+      <view class="cart-popup-item" wx:for="{{cartList}}" wx:key="key">
+        <text class="item-name flex-1">{{item.goodsName}} {{item.specName}}</text>
+        <text class="item-price">¥{{(item.price * item.quantity).toFixed(2)}}</text>
+        <view class="qty-ctrl">
+          <view class="qty-btn" data-goods="{{item}}" bindtap="onReduceCart">-</view>
+          <text>{{item.quantity}}</text>
+          <view class="qty-btn" bindtap="onAddToCart" data-goods="{{item}}">+</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</block>

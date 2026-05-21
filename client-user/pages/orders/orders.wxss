@@ -1,0 +1,22 @@
+.order-tabs { display: flex; background: #fff; position: sticky; top: 0; z-index: 10; }
+.tab-item { flex: 1; text-align: center; padding: 28rpx 0; font-size: 28rpx; color: #666; position: relative; }
+.tab-item.active { color: #ff6b35; font-weight: 600; }
+.tab-item.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 48rpx; height: 4rpx; background: #ff6b35; border-radius: 2rpx; }
+
+.order-list { background: #fff; margin: 20rpx 20rpx 0; border-radius: 16rpx; overflow: hidden; }
+.order-header { padding: 20rpx 24rpx; border-bottom: 1rpx solid #f5f5f5; }
+.merchant-logo { width: 40rpx; height: 40rpx; border-radius: 6rpx; margin-right: 12rpx; }
+.merchant-name { font-size: 28rpx; font-weight: 500; }
+.order-status { font-size: 26rpx; }
+
+.order-body { display: flex; align-items: center; padding: 20rpx 24rpx; gap: 16rpx; }
+.goods-img { width: 100rpx; height: 100rpx; border-radius: 8rpx; flex-shrink: 0; }
+.goods-info { display: flex; flex-direction: column; gap: 8rpx; }
+.goods-name { font-size: 28rpx; }
+.goods-count { font-size: 24rpx; color: #999; }
+.order-amount { font-size: 30rpx; font-weight: 500; white-space: nowrap; }
+
+.order-actions { display: flex; justify-content: flex-end; gap: 16rpx; padding: 16rpx 24rpx 24rpx; }
+.action-btn { height: 60rpx; line-height: 60rpx; font-size: 24rpx; padding: 0 24rpx; border-radius: 30rpx; border: 1rpx solid #e0e0e0; background: #fff; color: #666; }
+.action-btn.primary { background: #ff6b35; color: #fff; border-color: #ff6b35; }
+.action-btn.outline { color: #ff6b35; border-color: #ff6b35; }

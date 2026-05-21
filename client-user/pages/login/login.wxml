@@ -1,0 +1,46 @@
+<!-- ============================================
+   登录页
+   支持微信一键登录和手机号验证码登录两种方式
+   ============================================ -->
+<view class="login-container">
+  <!-- Logo区域 -->
+  <view class="logo-area">
+    <image class="logo" src="/images/logo.png" mode="aspectFit" />
+    <text class="app-name">本地外卖</text>
+    <text class="app-desc">美味即刻送达</text>
+  </view>
+
+  <!-- 登录方式切换 -->
+  <view class="login-tabs">
+    <view class="tab {{loginType === 'wechat' ? 'active' : ''}}" bindtap="switchLoginType" data-type="wechat">微信登录</view>
+    <view class="tab {{loginType === 'phone' ? 'active' : ''}}" bindtap="switchLoginType" data-type="phone">手机号登录</view>
+  </view>
+
+  <!-- 微信登录 -->
+  <view class="login-form" wx:if="{{loginType === 'wechat'}}">
+    <button class="btn btn-primary btn-block wechat-btn" bindtap="wechatLogin">
+      <image class="wechat-icon" src="/images/icon-wechat.png" mode="aspectFit" />
+      <text>微信一键登录</text>
+    </button>
+    <view class="agreement-text">
+      登录即表示同意 <text class="link">《用户协议》</text>和<text class="link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 手机号登录 -->
+  <view class="login-form" wx:if="{{loginType === 'phone'}}">
+    <view class="form-item">
+      <input class="input" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" maxlength="11" />
+    </view>
+    <view class="form-item code-item">
+      <input class="input" type="number" placeholder="请输入验证码" value="{{code}}" bindinput="onCodeInput" maxlength="6" />
+      <button class="code-btn {{countdown > 0 ? 'disabled' : ''}}" bindtap="sendCode" disabled="{{countdown > 0}}">
+        {{countdown > 0 ? countdown + 's后重发' : '获取验证码'}}
+      </button>
+    </view>
+    <button class="btn btn-primary btn-block" bindtap="phoneLogin">登录</button>
+    <view class="agreement-text">
+      登录即表示同意 <text class="link">《用户协议》</text>和<text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

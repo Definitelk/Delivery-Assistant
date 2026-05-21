@@ -1,0 +1,22 @@
+.review-page { padding: 20rpx; }
+.rate-section { background: #fff; border-radius: 16rpx; padding: 30rpx; margin-bottom: 20rpx; display: flex; justify-content: space-between; align-items: center; }
+.section-title { font-size: 28rpx; font-weight: 500; }
+.stars { display: flex; gap: 12rpx; }
+.star { font-size: 48rpx; color: #e0e0e0; }
+.star.active { color: #ff6b35; }
+
+.content-section { background: #fff; border-radius: 16rpx; padding: 30rpx; margin-bottom: 20rpx; position: relative; }
+.content-input { width: 100%; min-height: 200rpx; font-size: 28rpx; }
+.char-count { text-align: right; font-size: 24rpx; color: #bbb; margin-top: 10rpx; }
+
+.image-section { background: #fff; border-radius: 16rpx; padding: 30rpx; margin-bottom: 20rpx; }
+.image-list { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.image-item { width: 160rpx; height: 160rpx; border-radius: 12rpx; overflow: hidden; position: relative; }
+.image-item image { width: 100%; height: 100%; }
+.delete-btn { position: absolute; top: -4rpx; right: -4rpx; width: 40rpx; height: 40rpx; background: #e74c3c; color: #fff; border-radius: 50%; text-align: center; line-height: 36rpx; font-size: 28rpx; }
+.add-btn { background: #f5f6fa; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.plus { font-size: 48rpx; color: #999; }
+.add-text { font-size: 20rpx; color: #999; }
+
+.anonymous-section { background: #fff; border-radius: 16rpx; padding: 30rpx; margin-bottom: 20rpx; display: flex; justify-content: space-between; align-items: center; font-size: 28rpx; }
+.btn-wrap { padding: 20rpx 0 40rpx; }
